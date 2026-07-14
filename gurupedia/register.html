@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Madrasah — Gurupedia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:   #1a7c4f;
+      --green2:  #24a86a;
+      --gold:    #d4a017;
+      --cream:   #fdf8f0;
+      --text:    #1a2e22;
+      --muted:   #6b7c72;
+      --card-bg: #ffffff;
+      --border:  #e2ede7;
+      --radius:  14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--green);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.18);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .logo-text { color: #fff; font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
+    .logo-text span { color: var(--gold); }
+    .back-btn {
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color .2s;
+    }
+    .back-btn:hover { color: #fff; }
+
+    /* MAIN */
+    main { 
+      flex: 1;
+      width: 100%;
+      max-width: 700px; 
+      margin: 40px auto; 
+      padding: 0 20px; 
+    }
+
+    /* PRICING SECTION */
+    .pricing-section {
+      margin-bottom: 32px;
+    }
+    .pricing-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .pricing-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card.highlight {
+      border-color: var(--green);
+      background: #f0faf5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26,124,79,.12);
+    }
+    .pricing-card .jenjang-count {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-card .jenjang-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .pricing-card .price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .pricing-card .price-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .pricing-card .badge-popular {
+      position: absolute;
+      top: 8px;
+      right: -28px;
+      background: var(--gold);
+      color: var(--text);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 3px 30px;
+      transform: rotate(45deg);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .pricing-card .savings {
+      display: inline-block;
+      margin-top: 8px;
+      background: #e6fff0;
+      color: var(--green);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* FORM */
+    .form-container {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.04);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .form-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .form-header p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #f9fbfaf5;
+      transition: all 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green2);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(36, 168, 106, 0.1);
+    }
+
+    /* Checkbox Group */
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9fbfaf5;
+      border: 1.5px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .checkbox-item:hover {
+      border-color: var(--green2);
+    }
+    .checkbox-item.selected {
+      border-color: var(--green);
+      background: #f0faf5;
+    }
+    .checkbox-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .checkbox-item span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* INVOICE PREVIEW */
+    .invoice-preview {
+      display: none;
+      background: linear-gradient(135deg, #f0faf5, #fdf8f0);
+      border: 2px solid var(--green2);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 20px;
+      animation: slideDown 0.3s ease;
+    }
+    .invoice-preview.show { display: block; }
+    
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .invoice-header h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .invoice-header .invoice-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .invoice-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .invoice-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .invoice-row .label { font-weight: 500; }
+    .invoice-row .value { font-weight: 700; }
+    .invoice-row.total {
+      padding-top: 12px;
+      border-top: 2px solid var(--green);
+      font-size: 16px;
+    }
+    .invoice-row.total .value {
+      color: var(--green);
+      font-weight: 800;
+    }
+    .invoice-row.savings-row .value {
+      color: var(--green);
+      font-weight: 700;
+    }
+    .invoice-period {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .2s, transform .1s;
+    }
+    .submit-btn:hover { background: var(--green2); }
+    .submit-btn:active { transform: scale(0.98); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--cream);
+    }
+    footer span { color: var(--green); font-weight: 600; }
+
+    @media (max-width: 480px) {
+      .form-container { padding: 24px 20px; }
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .checkbox-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">
+    <div class="logo-icon">📚</div>
+    <span class="logo-text">guru<span>pedia</span></span>
+  </a>
+  <a href="/" class="back-btn">← Kembali</a>
+</header>
+
+<main>
+
+  <!-- PRICING TABLE -->
+  <div class="pricing-section">
+    <p class="pricing-title">💰 Paket Harga Layanan</p>
+    <div class="pricing-grid">
+      <div class="pricing-card" id="price-1">
+        <div class="jenjang-count">1</div>
+        <div class="jenjang-label">Jenjang</div>
+        <div class="price">Rp 250rb</div>
+        <div class="price-sub">per tahun</div>
+      </div>
+      <div class="pricing-card" id="price-2">
+        <div class="jenjang-count">2</div>
+        <div class="jenjang-label">Jenjang</div>
+        <div class="price">Rp 400rb</div>
+        <div class="price-sub">per tahun</div>
+        <div class="savings">Hemat Rp 100rb</div>
+      </div>
+      <div class="pricing-card" id="price-3">
+        <div class="badge-popular">Populer</div>
+        <div class="jenjang-count">3</div>
+        <div class="jenjang-label">Jenjang</div>
+        <div class="price">Rp 550rb</div>
+        <div class="price-sub">per tahun</div>
+        <div class="savings">Hemat Rp 200rb</div>
+      </div>
+      <div class="pricing-card" id="price-4">
+        <div class="jenjang-count">4</div>
+        <div class="jenjang-label">Jenjang</div>
+        <div class="price">Rp 650rb</div>
+        <div class="price-sub">per tahun</div>
+        <div class="savings">Hemat Rp 350rb</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-container">
+    <div class="form-header">
+      <h1>Pendaftaran Madrasah</h1>
+      <p>Lengkapi formulir di bawah ini untuk mendaftarkan madrasah Anda ke layanan Rapor Digital Madrasah (RDM) terpusat.</p>
+    </div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="nama_madrasah">Nama Yayasan / Madrasah *</label>
+        <input type="text" id="nama_madrasah" class="form-control" placeholder="Contoh: Yayasan Al-Islamiyah" required>
+      </div>
+
+      <div class="form-group">
+        <label for="alamat">Alamat Lengkap *</label>
+        <textarea id="alamat" class="form-control" rows="3" placeholder="Masukkan alamat lengkap madrasah..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Jenjang yang Dibutuhkan *</label>
+        <div class="checkbox-group" id="jenjangGroup">
+          <label class="checkbox-item">
+            <input type="checkbox" name="jenjang" value="RA" onchange="updatePricing()">
+            <span>RA (Raudhatul Athfal)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="jenjang" value="MI" onchange="updatePricing()">
+            <span>MI (Madrasah Ibtidaiyah)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="jenjang" value="MTs" onchange="updatePricing()">
+            <span>MTs (Madrasah Tsanawiyah)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="jenjang" value="MA" onchange="updatePricing()">
+            <span>MA (Madrasah Aliyah)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- INVOICE PREVIEW (muncul otomatis saat pilih jenjang) -->
+      <div class="invoice-preview" id="invoicePreview">
+        <div class="invoice-header">
+          <h3>📋 Estimasi Biaya</h3>
+          <span class="invoice-badge">Preview</span>
+        </div>
+        <div class="invoice-rows" id="invoiceRows">
+          <!-- Dynamic content via JS -->
+        </div>
+        <div class="invoice-period">
+          Periode: 1 Tahun Akademik
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label for="nama_admin">Nama Admin / Kepala Sekolah *</label>
+        <input type="text" id="nama_admin" class="form-control" placeholder="Masukkan nama penanggung jawab" required>
+      </div>
+
+      <div class="form-group">
+        <label for="no_hp">Nomor Handphone (WhatsApp) *</label>
+        <input type="tel" id="no_hp" class="form-control" placeholder="Contoh: 081234567890" required>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Kirim Pendaftaran via WA 💬
+      </button>
+    </form>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 <span>gurupedia.online</span> — Portal Madrasah Digital
+</footer>
+
+<script>
+  // ==========================================
+  // TABEL HARGA
+  // ==========================================
+  const PRICING = {
+    1: 250000,
+    2: 400000,
+    3: 550000,
+    4: 650000
+  };
+
+  function formatRupiah(num) {
+    return 'Rp ' + num.toLocaleString('id-ID');
+  }
+
+  function updatePricing() {
+    const checkboxes = document.querySelectorAll('input[name="jenjang"]');
+    const selected = [];
+    
+    checkboxes.forEach(cb => {
+      const item = cb.closest('.checkbox-item');
+      if (cb.checked) {
+        selected.push(cb.value);
+        item.classList.add('selected');
+      } else {
+        item.classList.remove('selected');
+      }
+    });
+
+    const count = selected.length;
+    const preview = document.getElementById('invoicePreview');
+    const rows = document.getElementById('invoiceRows');
+
+    // Highlight pricing card
+    document.querySelectorAll('.pricing-card').forEach(card => card.classList.remove('highlight'));
+    if (count > 0 && count <= 4) {
+      document.getElementById('price-' + count).classList.add('highlight');
+    }
+
+    if (count === 0) {
+      preview.classList.remove('show');
+      return;
+    }
+
+    const totalPrice = PRICING[count] || (count * 250000);
+    const normalPrice = count * 250000;
+    const savings = normalPrice - totalPrice;
+
+    let html = '';
+    
+    // Itemize jenjang
+    selected.forEach(j => {
+      html += `
+        <div class="invoice-row">
+          <span class="label">Layanan RDM ${j}</span>
+          <span class="value">${formatRupiah(250000)}</span>
+        </div>
+      `;
+    });
+
+    // Diskon (jika ada)
+    if (savings > 0) {
+      html += `
+        <div class="invoice-row savings-row">
+          <span class="label">🎉 Diskon Paket ${count} Jenjang</span>
+          <span class="value">- ${formatRupiah(savings)}</span>
+        </div>
+      `;
+    }
+
+    // Total
+    html += `
+      <div class="invoice-row total">
+        <span class="label">Total per Tahun</span>
+        <span class="value">${formatRupiah(totalPrice)}</span>
+      </div>
+    `;
+
+    rows.innerHTML = html;
+    preview.classList.add('show');
+  }
+
+  // ==========================================
+  // FORM SUBMIT → WHATSAPP
+  // ==========================================
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nama_madrasah = document.getElementById('nama_madrasah').value;
+    const alamat = document.getElementById('alamat').value;
+    const nama_admin = document.getElementById('nama_admin').value;
+    const no_hp = document.getElementById('no_hp').value;
+    
+    const checkboxes = document.querySelectorAll('input[name="jenjang"]:checked');
+    let jenjang_list = [];
+    checkboxes.forEach(cb => jenjang_list.push(cb.value));
+
+    if (jenjang_list.length === 0) {
+      alert("Mohon pilih minimal 1 jenjang RDM yang dibutuhkan.");
+      return;
+    }
+
+    const count = jenjang_list.length;
+    const totalPrice = PRICING[count] || (count * 250000);
+
+    // Format text WA dengan info harga
+    let text = "Halo Tim *Gurupedia*! 👋\n\n";
+    text += "Saya berminat mendaftarkan madrasah saya ke layanan RDM Terpusat. Berikut detailnya:\n\n";
+    text += "*Nama Madrasah:* " + nama_madrasah + "\n";
+    text += "*Alamat:* " + alamat + "\n";
+    text += "*Jenjang Dibutuhkan:* " + jenjang_list.join(", ") + " (" + count + " jenjang)\n";
+    text += "*Nama PIC:* " + nama_admin + "\n";
+    text += "*Nomor WA:* " + no_hp + "\n\n";
+    text += "━━━━━━━━━━━━━━━━━━\n";
+    text += "*📋 Estimasi Biaya:*\n";
+    jenjang_list.forEach(j => {
+      text += "• RDM " + j + ": Rp 250.000\n";
+    });
+    if (count > 1) {
+      const savings = (count * 250000) - totalPrice;
+      text += "• Diskon Paket: -Rp " + savings.toLocaleString('id-ID') + "\n";
+    }
+    text += "*Total: Rp " + totalPrice.toLocaleString('id-ID') + "/tahun*\n";
+    text += "━━━━━━━━━━━━━━━━━━\n\n";
+    text += "Mohon info lebih lanjut terkait proses pembuatan dan pembayarannya. Terima kasih! 🙏";
+
+    // Nomor tujuan WA
+    const target_wa = "6289561455061";
+    const encodedText = encodeURIComponent(text);
+    window.open(`https://wa.me/${target_wa}?text=${encodedText}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
